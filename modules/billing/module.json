@@ -1,0 +1,20 @@
+{
+  "name": "Billing",
+  "slug": "billing",
+  "version": "1.0.0",
+  "type": "core",
+  "path": "/billing",
+  "icon": "bi bi-credit-card",
+  "description": "Manages billing, invoices, and payments for clinic operations.",
+  "author": "ByteSmile Core Team",
+  "price": 199.00,
+  "currency": "PHP",
+  "category": "Clinic Operations",
+  "entry_point": "routes/billing.py",
+  "models": ["models/billing_model.py"],
+  "templates": ["templates/billing.html"],
+  "permissions": ["admin", "manager"],
+  "routes_prefix": "/api/billing",
+  "status": "active",
+  "sidebar_template": "templates/sidebar/sidebar_billing.html"
+}

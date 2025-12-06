@@ -1,0 +1,6 @@
+{
+  "name": "clinic",
+  "version": "1.0.0",
+  "type": "core",
+  "description": "Manages clinic information, dentists, patients, and clinic-wide configurations."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "smtp",
+  "slug": "smtp",
+  "version": "1.0.0",
+  "path": "/smtp",
+  "icon": "bi bi-calendar-check",
+  "description": "Manage patient smtp, scheduling, and reminders.",
+  "author": "ByteSmile Core Team",
+  "price": 199.00,
+  "currency": "PHP",
+  "category": "Clinic Operations",
+  "entry_point": "routes/smtp.py",
+  "models": ["models/appointment_model.py"],
+  "templates": ["templates/smtp.html"],
+  "sidebar_template": "templates/sidebar/sidebar_smtp.html",
+  "static": {
+    "css": ["static/css/smtp.css"],
+    "js": ["static/js/smtp.js"]
+  },
+  "dependencies": {
+    "python": ["sqlalchemy", "fastapi", "jinja2"]
+  },
+  "permissions": ["admin", "manager", "staff"],
+  "routes_prefix": "/api/smtp",
+  "status": "active"
+}

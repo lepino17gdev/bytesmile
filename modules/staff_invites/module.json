@@ -1,0 +1,55 @@
+{
+  "name": "Staff Invites",
+  "slug": "staff_invites",
+  "version": "1.0.0",
+  "path": "/staff_invites",
+  "icon": "bi bi-puzzle",
+  "description": "Handles invite-only user registration, role assignment, and token-based onboarding.",
+  "author": "ByteSmile Core Team",
+  "price": 199.0,
+  "currency": "PHP",
+  "category": "Clinic Operations",
+  "entry_point": "routes/staff_invites.py",
+  "routes": {
+    "routes/staff_invites.py": "core/routes/staff_invites.py"
+  },
+  "models": {
+    "models/model_staff_invites.py": "core/models/model_staff_invites.py"
+  },
+  "utils": {
+    "utils/utils_staff_invites.py": "core/utils/utils_staff_invites.py"
+  },
+  "templates": {
+    "templates/staff_invites.html": "templates/staff_invites.html",
+    "templates/staff_invites_accept.html": "templates/staff_invites_accept.html"
+  },
+  "sidebar_template": {
+    "templates/sidebar/sidebar_staff_invites.html": "templates/sidebar/sidebar_staff_invites.html"
+  },
+  "page_routes": {
+    "page_routes/page_staff_invites.py": "page_routes/page_staff_invites.py"
+  },
+  "static": {
+    "css": {
+      "static/css/staff_invites.css": "static/css/staff_invites.css"
+    },
+    "js": {
+      "static/js/staff_invites.js": "static/js/staff_invites.js",
+      "static/js/sidebar_staff_invites.js": "static/js/sidebar_staff_invites.js"
+    }
+  },
+  "dependencies": {
+    "python": [
+      "sqlalchemy",
+      "fastapi",
+      "jinja2"
+    ]
+  },
+  "permissions": [
+    "admin",
+    "manager",
+    "staff"
+  ],
+  "routes_prefix": "/api/staff_invites",
+  "status": "active"
+}

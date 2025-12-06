@@ -1,0 +1,8 @@
+__pycache__/*
+.pytest_cache/*
+*/__pycache__/*
+page_routes/__pycache__/*
+modules/__pycache__/*
+data/db/*
+.env
+__init__.py

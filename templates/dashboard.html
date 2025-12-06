@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>👋 Welcome back, <span class="username"></span>!</h3>
+<p class="text-muted">Role: <b class="role"></b></p>
+
+<!-- Overview Cards -->
+<div class="row text-center mt-4">
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="text-muted">Patients Today</h6>
+        <h3 id="patientsToday" class="fw-bold text-primary">24</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="text-muted">Appointments Scheduled</h6>
+        <h3 id="appointments" class="fw-bold text-success">32</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="text-muted">Monthly Revenue (₱)</h6>
+        <h3 id="monthlyRevenue" class="fw-bold text-warning">245,000</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-3">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="text-muted">Outstanding Balances (₱)</h6>
+        <h3 id="pendingBalance" class="fw-bold text-danger">35,000</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row mt-5">
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-primary">Appointments This Week</h5>
+        <canvas id="appointmentsChart" height="150"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-success">Revenue by Treatment</h5>
+        <canvas id="treatmentChart" height="150"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-12 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h5 class="card-title fw-bold text-info">Staff Workload Distribution</h5>
+        <canvas id="staffChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  function toTitleCase(text) {
+    return text.toLowerCase().split(' ')
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+  }
+
+  async function verifySession() {
+    try {
+      const res = await fetch("/api/dashboard/me");
+      if (!res.ok) throw new Error("Not authenticated");
+      const data = await res.json();
+      const user = data.user;
+
+      document.querySelectorAll(".username").forEach(el => el.innerText = toTitleCase(user.username));
+      document.querySelectorAll(".role").forEach(el => el.innerText = toTitleCase(user.role));
+    } catch {
+      window.location.href = "/login";
+    }
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    document.cookie = "access_token=; Max-Age=0; path=/;";
+    window.location.href = "/login";
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    verifySession();
+
+    // Appointments This Week
+    new Chart(document.getElementById("appointmentsChart"), {
+      type: "bar",
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        datasets: [{
+          label: "Appointments",
+          data: [8, 12, 10, 15, 20, 9],
+          backgroundColor: "#007bff"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // Revenue by Treatment
+    new Chart(document.getElementById("treatmentChart"), {
+      type: "pie",
+      data: {
+        labels: ["Cleaning", "Filling", "Extraction", "Braces", "Whitening"],
+        datasets: [{
+          data: [20, 15, 10, 30, 25],
+          backgroundColor: ["#28a745", "#ffc107", "#17a2b8", "#6610f2", "#dc3545"]
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+    });
+
+    // Staff Workload
+    new Chart(document.getElementById("staffChart"), {
+      type: "line",
+      data: {
+        labels: ["Dr. Santos", "Dr. Cruz", "Dr. Tan", "Assistant 1", "Assistant 2"],
+        datasets: [{
+          label: "Appointments Handled",
+          data: [18, 25, 20, 12, 15],
+          borderColor: "#17a2b8",
+          fill: false,
+          tension: 0.4
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+  });
+</script>
+{% endblock %}

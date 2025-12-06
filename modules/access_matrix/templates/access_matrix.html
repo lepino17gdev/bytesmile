@@ -1,0 +1,471 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <div>
+    <h3 class="fw-bold mb-0">Access Matrix</h3>
+    <div class="text-muted small">Role-based & user-based permissions to modules</div>
+  </div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#grantModal">
+      <i class="bi bi-plus-lg me-1"></i> New Permission
+    </button>
+    <button class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#copyAccessModal">
+      <i class="bi bi-copy me-1"></i> Copy Access
+    </button>
+  </div>
+</div>
+
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row g-3 align-items-end access-toolbar">
+      <div class="col-md-3">
+        <label class="form-label">Filter by Subject</label>
+        <select id="filterSubject" class="form-select">
+          <option value="all" selected>All (Roles & Users)</option>
+          <option value="role">Roles only</option>
+          <option value="user">Users only</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Filter by Module</label>
+        <input id="filterModule" class="form-control" placeholder="e.g. appointments, invites">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Filter by Permission</label>
+        <select id="filterPermission" class="form-select">
+          <option value="all" selected>All</option>
+          <option value="view">view</option>
+          <option value="create">create</option>
+          <option value="edit">edit</option>
+          <option value="delete">delete</option>
+          <option value="manage">manage</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Search</label>
+        <input id="filterSearch" class="form-control" placeholder="name, email, role…">
+      </div>
+    </div>
+
+    <div class="table-responsive mt-3">
+      <table class="table align-middle access-table">
+        <thead class="table-light">
+          <tr>
+            <th style="min-width: 160px;">Subject</th>
+            <th style="min-width: 120px;">Type</th>
+            <th style="min-width: 160px;">Module</th>
+            <th style="min-width: 140px;">Permission</th>
+            <th class="text-end" style="min-width: 120px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="accessRows">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-2">
+      <div class="small text-muted" id="accessCount">0 items</div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-secondary" id="prevPage">Prev</button>
+        <span class="small" id="pageInfo">Page 1 / 1</span>
+        <button class="btn btn-sm btn-outline-secondary" id="nextPage">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Grant Permission Modal -->
+<div class="modal fade" id="grantModal" tabindex="-1" aria-labelledby="grantModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content text-primary">
+      <form id="grantForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="grantModalLabel">Grant Permission</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <!-- Subject Type -->
+            <div class="col-md-4">
+              <label class="form-label">Subject Type</label>
+              <select class="form-select" id="subjectType" required>
+                <option value="role" selected>Role</option>
+                <option value="user">User</option>
+              </select>
+            </div>
+
+            <!-- Subject Dropdown -->
+            <div class="col-md-8">
+              <label class="form-label">Subject</label>
+              <select id="subjectSelect" class="form-select" required>
+                <option value="">Select subject...</option>
+              </select>
+              <div class="form-text">Choose a role or user depending on subject type.</div>
+            </div>
+
+            <!-- Module Dropdown -->
+            <div class="col-md-6">
+              <label class="form-label">Module</label>
+              <select id="moduleSelect" class="form-select" required>
+                <option value="">Select module...</option>
+              </select>
+            </div>
+
+            <!-- Permissions Checkboxes -->
+            <div class="col-md-6">
+              <label class="form-label">Permissions</label>
+              <div id="permissionCheckboxes" class="d-flex flex-wrap gap-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="view" id="permView">
+                  <label class="form-check-label" for="permView">View</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="create" id="permCreate">
+                  <label class="form-check-label" for="permCreate">Create</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="edit" id="permEdit">
+                  <label class="form-check-label" for="permEdit">Edit</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="delete" id="permDelete">
+                  <label class="form-check-label" for="permDelete">Delete</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="manage" id="permManage">
+                  <label class="form-check-label" for="permManage">Manage</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check2 me-1"></i> Grant
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Copy Permission Modal -->
+
+<!-- Copy Access Modal -->
+<div class="modal fade" id="copyAccessModal" tabindex="-1" aria-labelledby="copyAccessModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content text-primary">
+      <form id="copyAccessForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="copyAccessModalLabel">Copy Access</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Source Type</label>
+              <select id="sourceType" class="form-select" required>
+                <option value="role">Role</option>
+                <option value="user">User</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Source</label>
+              <select id="sourceSelect" class="form-select" required></select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Target Type</label>
+              <select id="targetType" class="form-select" required>
+                <option value="role">Role</option>
+                <option value="user">User</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Target</label>
+              <select id="targetSelect" class="form-select" required></select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-copy me-1"></i> Copy Access
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  $(document).ready(function () {
+  let allAccess = [];
+  let currentPage = 1;
+  const perPage = 10;
+
+  // Load Roles & Users dynamically
+  async function loadSubjects(type) {
+    const endpoint = type === "role" ? "/api/roles" : "/api/users";
+    const res = await fetch(endpoint);
+    const data = await res.json();
+
+    const $select = $("#subjectSelect");
+    $select.empty().append(`<option value="">Select ${type}...</option>`);
+
+    data.forEach(d => {
+      const label = type === "role" ? d.name : `${d.username} (${d.email})`;
+      $select.append(`<option value="${d.id}">${label}</option>`);
+    });
+  }
+
+  // Load Modules dynamically
+  async function loadModules() {
+    const res = await fetch("/api/modules/enabled");
+    const data = await res.json();
+    const $mod = $("#moduleSelect");
+    $mod.empty().append(`<option value="">Select module...</option>`);
+    data.forEach(m => {
+      $mod.append(`<option value="${m.name}">${m.name}</option>`);
+    });
+  }
+
+  // On type change → reload subject dropdown
+  $("#subjectType").on("change", function () {
+    loadSubjects(this.value);
+  });
+
+  // On modal open → refresh data
+  $("#grantModal").on("show.bs.modal", function () {
+    loadSubjects($("#subjectType").val());
+    loadModules();
+  });
+  // Fetch all access records
+  function loadAccess() {
+    $.getJSON("/api/access_matrix/", function (data) {
+      allAccess = data;
+      renderAccess();
+    }).fail(function () {
+      alert("❌ Failed to load Access Matrix.");
+    });
+  }
+
+  // Render the access table with filters
+  function renderAccess() {
+    const filterSubject = $("#filterSubject").val();
+    const filterModule = $("#filterModule").val().toLowerCase();
+    const filterPermission = $("#filterPermission").val();
+    const search = $("#filterSearch").val().toLowerCase();
+
+    let filtered = allAccess.filter((r) => {
+      const subjectType = r.role_id ? "role" : "user";
+      const subject = r.role_id ? `Role #${r.role_id}` : `User #${r.user_id}`;
+      const matchesSubject =
+        filterSubject === "all" ||
+        (filterSubject === "role" && r.role_id) ||
+        (filterSubject === "user" && r.user_id);
+      const matchesModule =
+        !filterModule || r.module.toLowerCase().includes(filterModule);
+      const matchesPerm =
+        filterPermission === "all" ||
+        r.permission.toLowerCase() === filterPermission;
+      const matchesSearch =
+        !search ||
+        subject.toLowerCase().includes(search) ||
+        r.module.toLowerCase().includes(search) ||
+        r.permission.toLowerCase().includes(search);
+      return matchesSubject && matchesModule && matchesPerm && matchesSearch;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    currentPage = Math.min(currentPage, totalPages);
+    const start = (currentPage - 1) * perPage;
+    const pageData = filtered.slice(start, start + perPage);
+
+    const $tbody = $("#accessRows");
+    $tbody.empty();
+
+    if (pageData.length === 0) {
+      $tbody.append(
+        `<tr><td colspan="5" class="text-center text-muted py-3">No records found.</td></tr>`
+      );
+    } else {
+      pageData.forEach((r) => {
+        // Determine subject label
+        let subject = "";
+        if (r.role_name) subject = r.role_name;
+        else if (r.user_email) subject = r.user_email;
+        else if (r.user_name) subject = r.user_name;
+        else if (r.role_id) subject = `Role #${r.role_id}`;
+        else if (r.user_id) subject = `User #${r.user_id}`;
+        else subject = "(Unknown)";
+
+        // Determine subject type
+        const subjectType = r.role_id ? "Role" : "User";
+
+        // Build table row
+        $tbody.append(`
+          <tr>
+            <td>${subject}</td>
+            <td>${subjectType}</td>
+            <td>${r.module || "-"}</td>
+            <td>${r.permission || "-"}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${r.id}">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `);
+      });
+
+    }
+
+    $("#accessCount").text(`${filtered.length} items`);
+    $("#pageInfo").text(`Page ${currentPage} / ${totalPages}`);
+  }
+
+  // Pagination controls
+  $("#nextPage").on("click", function () {
+    const totalPages = Math.ceil(allAccess.length / perPage);
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderAccess();
+    }
+  });
+
+  $("#prevPage").on("click", function () {
+    if (currentPage > 1) {
+      currentPage--;
+      renderAccess();
+    }
+  });
+
+  // Filters
+  $("#filterSubject, #filterPermission").on("change", renderAccess);
+  $("#filterModule, #filterSearch").on("input", renderAccess);
+
+  // Delete record
+  $("#grantForm").on("submit", async function (e) {
+    e.preventDefault();
+    const subjectType = $("#subjectType").val();
+    const subjectId = $("#subjectSelect").val();
+    const module = $("#moduleSelect").val();
+
+    const permissions = [];
+    $("#permissionCheckboxes input:checked").each(function () {
+      permissions.push($(this).val());
+    });
+
+    if (!subjectId || !module || permissions.length === 0) {
+      alert("⚠️ Please complete all fields and select at least one permission.");
+      return;
+    }
+
+    const payload = {
+      module: module,
+      permission: permissions.join(","), // store comma-separated list
+      ...(subjectType === "role"
+        ? { role_id: parseInt(subjectId) }
+        : { user_id: parseInt(subjectId) })
+    };
+
+    try {
+      const res = await fetch("/api/access_matrix/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Failed to grant permissions");
+
+      alert("✅ Permission(s) granted successfully.");
+      $("#grantModal").modal("hide");
+      loadAccessList(); // refresh table
+    } catch (err) {
+      console.error(err);
+      alert(`❌ Error: ${err.message}`);
+    }
+  });
+
+  // Initial load
+  loadAccess();
+
+
+  // 🧩 Copy Access Modal Logic
+$("#copyAccessModal").on("show.bs.modal", async function () {
+  // Load roles and users for dropdowns
+  const [rolesRes, usersRes] = await Promise.all([
+    fetch("/api/roles"),
+    fetch("/api/users")
+  ]);
+  const roles = await rolesRes.json();
+  const users = await usersRes.json();
+
+  function populateSelect(selectId, list, labelKey) {
+    const $el = $(selectId);
+    $el.empty();
+    list.forEach(i => {
+      $el.append(`<option value="${i.id}">${i[labelKey]}</option>`);
+    });
+  }
+
+  populateSelect("#sourceSelect", roles, "name");
+  populateSelect("#targetSelect", roles, "name");
+
+  // Switch between role/user lists dynamically
+  $("#sourceType").on("change", function () {
+    const type = $(this).val();
+    populateSelect(
+      "#sourceSelect",
+      type === "role" ? roles : users,
+      type === "role" ? "name" : "username"
+    );
+  });
+  $("#targetType").on("change", function () {
+    const type = $(this).val();
+    populateSelect(
+      "#targetSelect",
+      type === "role" ? roles : users,
+      type === "role" ? "name" : "username"
+    );
+  });
+});
+
+// 🧠 Handle submit
+$("#copyAccessForm").on("submit", async function (e) {
+  e.preventDefault();
+  const payload = {
+    source_type: $("#sourceType").val(),
+    source_id: $("#sourceSelect").val(),
+    target_type: $("#targetType").val(),
+    target_id: $("#targetSelect").val(),
+  };
+
+  const res = await fetch("/api/access_matrix/copy", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await res.json();
+  if (res.ok) {
+    alert(data.message);
+    $("#copyAccessModal").modal("hide");
+  } else {
+    alert(`❌ ${data.detail || "Failed to copy access"}`);
+  }
+});
+
+});
+
+</script>
+{% endblock %}

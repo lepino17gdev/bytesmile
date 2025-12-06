@@ -1,0 +1,6 @@
+{
+  "name": "referrals",
+  "version": "1.0.0",
+  "type": "core",
+  "description": "Handles clinic referral program with reward deductions and tracking of referred clinics."
+}

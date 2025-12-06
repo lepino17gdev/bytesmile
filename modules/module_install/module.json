@@ -1,0 +1,6 @@
+{
+  "name": "module_install",
+  "version": "1.0.0",
+  "type": "core",
+  "description": "Handles installation, upgrade, downgrade, and uninstallation of ByteSmile modules."
+}

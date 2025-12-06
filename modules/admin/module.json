@@ -1,0 +1,6 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "type": "core",
+  "description": "Administrative tools for ByteSmile, including module reload and system maintenance."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Appointments",
+  "slug": "appointments",
+  "version": "1.0.0",
+  "path": "/appointments",
+  "icon": "bi bi-calendar-check",
+  "description": "Manage patient appointments, scheduling, and reminders.",
+  "author": "ByteSmile Core Team",
+  "price": 199.00,
+  "currency": "PHP",
+  "category": "Clinic Operations",
+  "entry_point": "routes/appointments.py",
+  "models": ["models/appointment_model.py"],
+
+  "templates": {
+    "templates/appointments.html": "templates/appointments.html"
+  },
+  "sidebar_template": {
+    "templates/sidebar/sidebar_appointments.html": "templates/sidebar/sidebar_appointments.html"
+  },
+  "static": {
+    "css": {
+      "static/css/appointments.css": "static/appointments/css/appointments.css"
+    },
+    "js": {
+      "static/js/appointments.js": "static/appointments/js/appointments.js",
+      "static/js/sidebar_appointments.js": "static/appointments/js/sidebar_appointments.js"
+    }
+  },
+  "page_routes": {
+    "page_routes/page_appointments.py": "page_routes/page_appointments.py"
+  },
+  "dependencies": {
+    "python": ["sqlalchemy", "fastapi", "jinja2"]
+  },
+  "permissions": ["admin", "manager", "staff"],
+  "routes_prefix": "/api/appointments",
+  "status": "active"
+}

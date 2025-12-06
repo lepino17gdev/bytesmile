@@ -1,0 +1,45 @@
+{
+  "app_name": "ByteSmile2",
+  "brand_logo": "/static/img/logo.png",
+  "selected_theme": "light",
+  "theme": {
+    "light": {
+      "background": "#f7fbfd",
+      "secondary_color": "#646464",
+      "text": "#233240",
+      "navbar_bg": "#2d89ef",
+      "navbar_text": "#ffffff",
+      "sidebar_bg": "#2d89ef",
+      "sidebar_icon": "#2d89ef",
+      "sidebar_text": "#2f4a57",
+      "card_bg": "#ffffff",
+      "card_border": "#e1eef6",
+      "accent": "#58bfa8"
+    },
+    "dark": {
+      "background": "#0f1720",
+      "secondary_color": "#0b1a22",
+      "text": "#e6f6f8",
+      "navbar_bg": "#153544",
+      "navbar_text": "#e6f6f8",
+      "sidebar_bg": "#071521",
+      "sidebar_icon": "#58bfa8",
+      "sidebar_text": "#9fb6bd",
+      "card_bg": "#0f1b24",
+      "card_border": "#1f3a45",
+      "accent": "#58bfa8"
+    }
+  },
+
+  "typography": {
+    "font_family": "'Inter', sans-serif",
+    "heading_weight": "600",
+    "body_weight": "400",
+    "font_size_base": "16px",
+    "font_size_heading": "20px"
+  },
+
+  "modules": [
+    { "name": "Store", "path": "/modules", "icon": "bi bi-shop" }
+  ]
+}

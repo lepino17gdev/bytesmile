@@ -1,0 +1,7 @@
+{
+  "name": "auth",
+  "version": "1.0.0",
+  "type": "core",
+  "permission_based": false,
+  "description": "Handles user authentication, session management, and access control for ByteSmile users."
+}

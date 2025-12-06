@@ -1,0 +1,6 @@
+{
+  "name": "migration",
+  "version": "1.0.0",
+  "type": "core",
+  "description": "Provides data import tools for migrating clinic records from other systems, spreadsheets, or paper-based records."
+}

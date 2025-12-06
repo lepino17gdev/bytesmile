@@ -1,0 +1,6 @@
+{
+  "name": "access_control",
+  "version": "1.0",
+  "is_core": true,
+  "routes": ["core.routes.access_matrix"]
+}
